@@ -96,9 +96,8 @@ npm run build
 npm run preview
 ```
 
-Before deployment, replace the placeholder canonical origin
-`https://davor-bazina.example/` in `index.html` with the assigned `workers.dev` URL or
-the final custom domain.
+The production canonical origin is `https://davorbazina.com/`. Keep the canonical,
+Open Graph, Twitter, and structured-data URLs in `index.html` aligned with this domain.
 
 The current asset paths assume the site is hosted at the domain root, which matches a
 Workers custom domain or `workers.dev` deployment.
