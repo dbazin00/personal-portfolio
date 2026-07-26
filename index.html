@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f1ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#20201f" media="(prefers-color-scheme: dark)" />
+
+    <title>Davor Bazina — Full-Stack Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Davor Bazina, a full-stack software engineer building reliable web products across frontend, backend, integrations, and production."
+    />
+    <link rel="canonical" href="https://davor-bazina.example/" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Davor Bazina — Full-Stack Software Engineer" />
+    <meta
+      property="og:description"
+      content="Reliable web products across frontend, backend, integrations, and production."
+    />
+    <meta property="og:url" content="https://davor-bazina.example/" />
+    <meta property="og:image" content="https://davor-bazina.example/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Davor Bazina, Full-Stack Software Engineer" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Davor Bazina — Full-Stack Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Reliable web products across frontend, backend, integrations, and production."
+    />
+    <meta name="twitter:image" content="https://davor-bazina.example/og-image.png" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script>
+      (() => {
+        const key = "davor-bazina-portfolio-theme";
+        let stored = null;
+
+        try {
+          stored = localStorage.getItem(key);
+        } catch {
+          // Theme persistence is optional when browser storage is unavailable.
+        }
+
+        const theme =
+          stored === "light" || stored === "dark"
+            ? stored
+            : matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Davor Bazina",
+        "jobTitle": "Full-Stack Software Engineer",
+        "email": "mailto:dbazina71@yahoo.com",
+        "homeLocation": {
+          "@type": "Country",
+          "name": "Croatia"
+        },
+        "url": "https://davor-bazina.example/",
+        "sameAs": ["https://www.linkedin.com/in/davor-bazina/", "https://github.com/dbazin00"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
