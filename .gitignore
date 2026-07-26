@@ -2,11 +2,14 @@
 node_modules/
 dist/
 .vite/
+.wrangler/
 *.tsbuildinfo
 
 # Environment and secrets
 .env
 .env.*
+.dev.vars*
+!.dev.vars.example
 
 # Editors and operating-system files
 .idea/

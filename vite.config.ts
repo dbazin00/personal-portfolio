@@ -5,6 +5,8 @@ export default defineConfig({
   plugins: [react()],
   build: {
     cssMinify: "lightningcss",
+    emptyOutDir: true,
+    outDir: "dist",
     target: "es2022",
   },
 });

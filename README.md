@@ -14,6 +14,7 @@ personal information.
 - React
 - TypeScript
 - Vite
+- Cloudflare Workers Static Assets
 - Modern CSS with custom properties and cascade layers
 - Native browser APIs for theme preference, active navigation, and entry transitions
 
@@ -40,6 +41,7 @@ The development server prints the local URL after startup.
 | ---------------------- | ----------------------------------------------------- |
 | `npm run dev`          | Start the Vite development server                     |
 | `npm run build`        | Run TypeScript and produce the optimized static build |
+| `npm run deploy`       | Deploy the current `dist/` build with Wrangler        |
 | `npm run format`       | Format supported project files with Prettier          |
 | `npm run format:check` | Verify that project files are formatted               |
 | `npm run lint`         | Run ESLint                                            |
@@ -61,16 +63,45 @@ Vite writes the deployable site to `dist/`.
 
 ## Deployment
 
-The site is a static single-page build and can be deployed to Cloudflare Pages, Netlify,
-Vercel, GitHub Pages, or another static host.
+The site is configured for Cloudflare Workers Builds using Workers Static Assets. It
+remains a static React SPA: there is no Worker entry point, backend, or runtime binding.
+Wrangler uploads the Vite output from `dist/`, and unmatched paths fall back to
+`index.html` so direct SPA navigation and browser refreshes do not return 404.
 
-The current asset paths assume the site is hosted at the domain root. A project-scoped
-GitHub Pages deployment requires a matching Vite `base` value or a custom domain.
+To connect the GitHub repository:
+
+1. In Cloudflare, open **Workers & Pages** and choose **Import a repository**.
+2. Connect GitHub and select this repository.
+3. Set the Worker name to `personal-portfolio`.
+4. Set the production branch to `main`.
+5. Use `/` as the root directory.
+6. Use `npm run build` as the build command.
+7. Use `npm run deploy` as the deploy command.
+
+No environment variables or secrets are required. Workers Builds installs dependencies
+from `package-lock.json`, builds the site, and deploys it after each push to `main`.
+
+For a manual deployment, authenticate Wrangler and run:
+
+```bash
+npm ci
+npm run build
+npm run deploy
+```
+
+To test the production output locally without Cloudflare, run:
+
+```bash
+npm run build
+npm run preview
+```
 
 Before deployment, replace the placeholder canonical origin
-`https://davor-bazina.example/` in `index.html`.
+`https://davor-bazina.example/` in `index.html` with the assigned `workers.dev` URL or
+the final custom domain.
 
-No server, API key, environment variable, or contact-form backend is required.
+The current asset paths assume the site is hosted at the domain root, which matches a
+Workers custom domain or `workers.dev` deployment.
 
 ## Project structure
 
@@ -79,6 +110,7 @@ public/
   favicon and application icons
   og-image.png
   site.webmanifest
+wrangler.jsonc
 scripts/
   prepare-assets.py
 src/
