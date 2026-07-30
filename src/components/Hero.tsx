@@ -1,3 +1,4 @@
+import { linkedInUrl } from "../content/portfolio";
 import { ProfilePortrait } from "./ProfilePortrait";
 import { SocialLinks } from "./SocialLinks";
 
@@ -36,8 +37,14 @@ export function Hero() {
               View selected work
               <span aria-hidden="true">↘</span>
             </a>
-            <a className="button button--secondary" href="#contact">
-              Get in touch
+            <a
+              className="button button--secondary"
+              href={linkedInUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Connect on LinkedIn
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
 

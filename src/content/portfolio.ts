@@ -4,9 +4,8 @@ type NavItem = {
 };
 
 type SocialLink = {
-  label: "Email" | "LinkedIn" | "GitHub";
+  label: "LinkedIn" | "GitHub";
   href: string;
-  external: boolean;
 };
 
 export type Project = {
@@ -50,21 +49,16 @@ export const navItems: readonly NavItem[] = [
   { label: "Contact", sectionId: "contact" },
 ];
 
+export const linkedInUrl = "https://www.linkedin.com/in/davor-bazina/";
+
 export const socialLinks: readonly SocialLink[] = [
   {
-    label: "Email",
-    href: "mailto:dbazina71@yahoo.com",
-    external: false,
-  },
-  {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/davor-bazina/",
-    external: true,
+    href: linkedInUrl,
   },
   {
     label: "GitHub",
     href: "https://github.com/dbazin00",
-    external: true,
   },
 ];
 
