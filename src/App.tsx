@@ -5,6 +5,7 @@ import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { PrinciplesSection } from "./components/PrinciplesSection";
+import { ProjectsSection } from "./components/ProjectsSection";
 import { SelectedWork } from "./components/SelectedWork";
 import { SkillsSection } from "./components/SkillsSection";
 import { useRevealElements } from "./hooks/useRevealElements";
@@ -28,6 +29,7 @@ export default function App() {
         <ExperienceTimeline />
         <PrinciplesSection />
         <SkillsSection />
+        <ProjectsSection />
         <AboutSection />
         <ContactSection />
       </main>

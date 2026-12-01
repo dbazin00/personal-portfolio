@@ -1,3 +1,7 @@
+import delegmaLogo from "../assets/brand/delegma-mark.png";
+import opulyaDarkLogo from "../assets/brand/opulya-mark-dark.png";
+import opulyaLogo from "../assets/brand/opulya-mark.png";
+
 type NavItem = {
   label: string;
   sectionId: string;
@@ -45,11 +49,34 @@ export const navItems: readonly NavItem[] = [
   { label: "Experience", sectionId: "experience" },
   { label: "How I Work", sectionId: "how-i-work" },
   { label: "Skills", sectionId: "skills" },
+  { label: "Projects", sectionId: "projects" },
   { label: "About", sectionId: "about" },
   { label: "Contact", sectionId: "contact" },
 ];
 
 export const linkedInUrl = "https://www.linkedin.com/in/davor-bazina/";
+
+export const personalProjects = [
+  {
+    title: "Delegma",
+    logo: delegmaLogo,
+    href: "https://delegma.com/",
+    category: "Project and ticket tracking",
+    description:
+      "Track tickets on a drag-and-drop board with stages your team defines. Project owners manage access to their projects.",
+    technologies: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma"],
+  },
+  {
+    title: "Opulya",
+    logo: opulyaLogo,
+    darkLogo: opulyaDarkLogo,
+    href: "https://opulya.app/",
+    category: "Personal finance and investments",
+    description:
+      "Adjust any month’s budget without changing your recurring limits. Track spending and investments in English or Croatian.",
+    technologies: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Prisma"],
+  },
+];
 
 export const socialLinks: readonly SocialLink[] = [
   {

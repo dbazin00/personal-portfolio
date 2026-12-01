@@ -5,7 +5,7 @@ export function ContactSection() {
     <section className="contact-section" id="contact" aria-labelledby="contact-title">
       <div className="contact-section__inner page-shell" data-reveal>
         <p className="contact-section__eyebrow">
-          <span>06</span>
+          <span>07</span>
           <span aria-hidden="true">—</span>
           Connect on LinkedIn
         </p>

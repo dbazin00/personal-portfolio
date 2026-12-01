@@ -612,6 +612,8 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 1.5rem;
+    overflow-y: auto;
     padding: 2rem var(--shell-gutter);
     border-top: 1px solid var(--rule);
     background: var(--page-bg);
@@ -795,6 +797,82 @@
 
   .work-section {
     padding-top: var(--section-space);
+  }
+
+  .projects-section {
+    padding-block-end: 0;
+  }
+
+  .personal-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(2rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .personal-project h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-block: 0.6rem 0.85rem;
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    letter-spacing: -0.055em;
+    line-height: 1;
+  }
+
+  .personal-project__logo {
+    width: 0.9em;
+    height: 0.9em;
+    flex: none;
+    object-fit: contain;
+    translate: 0 0.04em;
+  }
+
+  .personal-project__logo[data-variant="dark"],
+  :root[data-theme="dark"] .personal-project__logo[data-variant="light"] {
+    display: none;
+  }
+
+  :root[data-theme="dark"] .personal-project__logo[data-variant="dark"] {
+    display: block;
+  }
+
+  :root[data-theme="dark"] .personal-project__logo:not([data-variant]) {
+    filter: brightness(1.7);
+  }
+
+  .personal-project__description {
+    max-width: 46ch;
+    color: var(--muted);
+  }
+
+  .personal-project__technologies {
+    margin-top: 1.25rem;
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.75;
+  }
+
+  .personal-project__link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.65rem;
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 650;
+  }
+
+  .personal-project__link-label {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .personal-project__link:hover {
+    color: var(--accent-strong);
   }
 
   .project-index {

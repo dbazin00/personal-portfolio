@@ -3,7 +3,7 @@ import { SectionHeading } from "./SectionHeading";
 export function AboutSection() {
   return (
     <section className="section page-shell" id="about" aria-labelledby="about-title">
-      <SectionHeading number="05" title="About" id="about-title" />
+      <SectionHeading number="06" title="About" id="about-title" />
 
       <div className="about-layout">
         <div className="about-copy" data-reveal>
